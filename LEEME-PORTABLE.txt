@@ -1,0 +1,28 @@
+OBSOLESCENCIA V0 - APLICACION LOCAL PARA WINDOWS
+
+1. Descomprime todo el ZIP en una carpeta de tu equipo.
+2. Haz doble clic en INICIAR-LOCAL.bat.
+3. Se abrira el navegador en http://localhost:3000.
+   Si no se abre automaticamente, escribe esa direccion.
+4. Mantiene abierta la ventana de la aplicacion mientras trabajas.
+   Para detenerla, cierra esa ventana.
+
+No hace falta instalar Node ni tener conexion a Internet.
+El ejecutable incluido es para Windows de 64 bits.
+
+USUARIOS INCLUIDOS
+Solo lectura: usuario lectura, contrasena 1234567.
+Lectura y escritura: usuario escritura, contrasena 1234567.
+Tambien se conserva la cuenta de administrador de la aplicacion original.
+
+DATOS
+Se incluyen los datos, usuarios y el cuadro de mando actuales.
+Los cambios se guardan en data\app.db dentro de esta carpeta.
+Cada copia en otro equipo mantiene sus propios datos; no se sincronizan.
+Las copias de seguridad se guardan en data\backups.
+Para actualizar desde un Excel, usa Cargar Excel en la aplicacion.
+
+IMPORTANTE
+Ejecuta el BAT desde la carpeta descomprimida, no desde dentro del ZIP.
+Conserva las carpetas app, runtime y data junto al BAT.
+Si el puerto 3000 esta ocupado, cierra la otra instancia de la aplicacion.

@@ -1,0 +1,10 @@
+# Local application data and backups
+data/
+
+# Private source workbook and bundled runtime
+cuadro_mando_sinUsuario.xlsm
+runtime/node.exe
+
+# Historical delivery copies and generated review captures
+entrega/
+tests/artifacts/
