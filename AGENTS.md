@@ -1,3 +1,3 @@
 # Instrucciones del proyecto
 
-Al preparar exportaciones o entregas, sigue `CLAUDE.md`. La petición de «exportar» implica preparar un único ZIP cuya carpeta raíz lleva la versión de `app/version.json`, con una carpeta `app/` instalable en IIS y un `.bat` para probar esa misma aplicación en local. Comprueba el ZIP final después de extraerlo con `packaging/verify-package.ps1`.
+Usa `app/` como fuente de la aplicación. Para cambios y entregas, sigue `CLAUDE.md` y el flujo de `README.md`. Al preparar una versión nueva, actualiza `app/version.json`, genera un único ZIP con `EXPORTAR.ps1` y comprueba el ZIP final después de extraerlo con `packaging/verify-package.ps1`. La carpeta `app/` del ZIP se instala en IIS sin BBDD; el BAT y `local-data/` son solo para la prueba local.
