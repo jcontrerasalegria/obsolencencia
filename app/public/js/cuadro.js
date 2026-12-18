@@ -67,12 +67,13 @@ const Cuadro = {
     view.innerHTML = `
       <div class="page-head">
         <div><h1>Cuadro de mando</h1><p id="c-sub">Situación de la obsolescencia de servidores por sistema operativo</p></div>
-        <div class="toolbar"><button class="btn ghost" id="c-refresh">${ico('reset')} Actualizar datos</button><div class="toolbar" id="c-actions"></div></div>
+        <div class="toolbar"><button class="btn ghost" id="c-help">Cómo usarlo</button><button class="btn ghost" id="c-refresh">${ico('reset')} Actualizar datos</button><div class="toolbar" id="c-actions"></div></div>
       </div>
       <div class="panel filters" id="c-filters" style="margin-bottom:16px"></div>
       <div id="c-banner"></div>
       <div class="dashboard-context" id="c-context" aria-live="polite"></div>
       <div class="wgrid" id="c-grid"></div>`;
+    $('#c-help').onclick = () => this.showGuide();
     $('#c-refresh').onclick = async (e) => {
       const b = e.currentTarget; b.disabled = true;
       try { await Promise.all([loadServidores(true), loadHistorico(true), loadMeta()]); this.renderFilters(); this.renderGrid(); toast('Datos actualizados'); }
