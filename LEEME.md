@@ -1,5 +1,11 @@
 # Obsolescencia · Cuadro de mando
 
+## Generar la entrega
+
+La versión de la app se define en `app/version.json`. Para crear un único ZIP con carpeta `Obsolescencia-VX.Y.Z`, `app/` instalable en IIS sin BBDD y un BAT de prueba local, ejecuta `powershell -NoProfile -ExecutionPolicy Bypass -File .\EXPORTAR.ps1`. Después comprueba el ZIP con `powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\verify-package.ps1 -Zip <ruta-del-ZIP>`.
+
+En un clon nuevo, el exportador descarga y verifica Node si hace falta. Si no hay `data/app.db`, genera una BBDD de prueba vacía; los datos reales no forman parte del repositorio. Las reglas completas están en `CLAUDE.md`.
+
 Aplicación local para gestionar la obsolescencia de servidores a partir de `cuadro_mando_sinUsuario.xlsm`.
 No hay que instalar nada: incluye su propio Node portátil (`runtime\node.exe`) y guarda los datos en SQLite (`data\app.db`).
 

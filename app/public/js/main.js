@@ -8,7 +8,7 @@ function renderLogin(msg = '') {
     <div class="login-card">
       <div class="login-brand">
         <div class="logo">Ob</div>
-        <h1>Obsolescencia V0</h1>
+        <h1>Obsolescencia V${window.APP_VERSION}</h1>
         <p>Cuadro de mando de servidores</p>
       </div>
       <div class="panel" style="padding:24px;box-shadow:var(--shadow-md)">
@@ -52,7 +52,7 @@ function renderShell() {
   <header class="topbar"><div class="topbar-in">
     <div class="left">
       <div class="brand"><div class="logo">Ob</div>
-        <div><span class="brand-name">Obsolescencia V0</span><span class="brand-sub">Cuadro de mando</span></div></div>
+        <div><span class="brand-name">Obsolescencia V${window.APP_VERSION}</span><span class="brand-sub">Cuadro de mando</span></div></div>
       <nav class="nav">${TABS.filter((t) => t.id !== 'admin' || can.write()).map((t) =>
         `<a href="#/${t.id}" data-tab="${t.id}">${ico(t.icon)}<span>${t.label}</span></a>`).join('')}</nav>
     </div>

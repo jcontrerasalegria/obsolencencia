@@ -14,6 +14,7 @@ const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOSTNAME || '127.0.0.1';
 const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const PUBLIC = path.join(__dirname, 'public');
+const APP_VERSION = require('./version.json').version;
 const SESSION_HOURS = 10;
 const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 const ROLES = { admin: 'Administrador', editor: 'Lectura y escritura', lector: 'Solo lectura' };
@@ -416,7 +417,7 @@ function serveStatic(req, res, pathname) {
   const ext = path.extname(file);
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': ext === '.woff2' ? 'public, max-age=31536000' : 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-  if (pathname === '/') return res.end(fs.readFileSync(file, 'utf8').replaceAll('__BASE_PATH__', BASE_PATH));
+  if (pathname === '/') return res.end(fs.readFileSync(file, 'utf8').replaceAll('__BASE_PATH__', BASE_PATH).replaceAll('__APP_VERSION__', APP_VERSION));
   fs.createReadStream(file).pipe(res);
 }
 
