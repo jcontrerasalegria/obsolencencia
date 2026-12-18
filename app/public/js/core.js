@@ -47,7 +47,7 @@ async function api(path, opts = {}) {
   if (body && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && typeof body === 'object') {
     headers['Content-Type'] = 'application/json'; body = JSON.stringify(body);
   }
-  const r = await fetch(path, { method: opts.method || 'GET', headers, body, credentials: 'same-origin' });
+  const r = await fetch((window.APP_BASE_PATH || '') + path, { method: opts.method || 'GET', headers, body, credentials: 'same-origin' });
   let data = {};
   try { data = await r.json(); } catch { /* */ }
   if (r.status === 401 && path !== '/api/login') { App.user = null; renderLogin(); throw new Error(data.error || 'Sesión caducada'); }

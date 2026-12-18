@@ -35,7 +35,7 @@ const Admin = {
               <td><span class="badge ${TIPOS[b.tipo]?.[1] || ''}">${TIPOS[b.tipo]?.[0] || esc(b.tipo)}</span></td>
               <td class="r num">${size(b.bytes)}</td>
               <td class="r" style="white-space:nowrap">
-                <a class="btn ghost sm" href="/api/backups/${encodeURIComponent(b.nombre)}" download>${ico('download')} Descargar</a>
+                <a class="btn ghost sm" href="${window.APP_BASE_PATH || ''}/api/backups/${encodeURIComponent(b.nombre)}" download>${ico('download')} Descargar</a>
                 <button class="btn ghost sm" data-r="${esc(b.nombre)}">${ico('reset')} Restaurar</button>
                 <button class="btn ghost sm" data-d="${esc(b.nombre)}" title="Eliminar">${ico('trash')}</button></td></tr>`).join('')
               : '<tr><td colspan="4"><div class="empty">Todavía no hay copias</div></td></tr>'}</tbody></table></div>

@@ -12,6 +12,7 @@ const { validateDashboard } = require('./lib/dashboard');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOSTNAME || '127.0.0.1';
+const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const PUBLIC = path.join(__dirname, 'public');
 const SESSION_HOURS = 10;
 const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
@@ -112,14 +113,14 @@ route('POST', '/api/login', async (req, res) => {
   db.prepare('INSERT INTO sesiones (token,usuario_id,expira) VALUES (?,?,?)').run(token, u.id, Date.now() + SESSION_HOURS * 3600e3);
   db.prepare('UPDATE usuarios SET ultimo_acceso = ? WHERE id = ?').run(now(), u.id);
   send(res, 200, { user: publicUser(u) }, {
-    'Set-Cookie': `obs_sid=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${SESSION_HOURS * 3600}${COOKIE_SECURE ? '; Secure' : ''}`,
+    'Set-Cookie': `obs_sid=${token}; HttpOnly; Path=${BASE_PATH || '/'}; SameSite=Lax; Max-Age=${SESSION_HOURS * 3600}${COOKIE_SECURE ? '; Secure' : ''}`,
   });
 });
 
 route('POST', '/api/logout', async (req, res) => {
   const tok = getCookie(req, 'obs_sid');
   if (tok) db.prepare('DELETE FROM sesiones WHERE token = ?').run(tok);
-  send(res, 200, { ok: true }, { 'Set-Cookie': 'obs_sid=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0' });
+  send(res, 200, { ok: true }, { 'Set-Cookie': `obs_sid=; HttpOnly; Path=${BASE_PATH || '/'}; SameSite=Lax; Max-Age=0` });
 });
 
 route('GET', '/api/me', async (req, res, p, user) => { need(user); send(res, 200, { user: publicUser(user) }); });
@@ -415,6 +416,7 @@ function serveStatic(req, res, pathname) {
   const ext = path.extname(file);
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': ext === '.woff2' ? 'public, max-age=31536000' : 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+  if (pathname === '/') return res.end(fs.readFileSync(file, 'utf8').replaceAll('__BASE_PATH__', BASE_PATH));
   fs.createReadStream(file).pipe(res);
 }
 
@@ -423,6 +425,10 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     let pathname;
     try { pathname = decodeURIComponent(url.pathname); } catch { throw new HttpError(400, 'Dirección no válida'); }
+    if (BASE_PATH) {
+      if (pathname !== BASE_PATH && !pathname.startsWith(BASE_PATH + '/')) throw new HttpError(404, 'Ruta no encontrada');
+      pathname = pathname.slice(BASE_PATH.length) || '/';
+    }
     if (pathname.startsWith('/api/')) {
       // Protección CSRF básica: las peticiones que modifican deben venir de la propia app
       if (req.method !== 'GET' && req.headers['x-requested-with'] !== 'obs') throw new HttpError(403, 'Petición no permitida');
